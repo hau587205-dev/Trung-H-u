@@ -1,0 +1,41 @@
+body {
+    text-align: center;
+    font-family: Arial;
+    background: #111;
+    color: white;
+}
+
+.container {
+    perspective: 1000px;
+    margin-top: 50px;
+}
+
+.carousel {
+    width: 300px;
+    height: 200px;
+    position: relative;
+    margin: auto;
+    transform-style: preserve-3d;
+    animation: spin 10s linear infinite;
+}
+
+.carousel img {
+    position: absolute;
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* sắp ảnh quanh trục tròn */
+.carousel img:nth-child(1) { transform: rotateY(0deg) translateZ(400px); }
+.carousel img:nth-child(2) { transform: rotateY(60deg) translateZ(400px); }
+.carousel img:nth-child(3) { transform: rotateY(120deg) translateZ(400px); }
+.carousel img:nth-child(4) { transform: rotateY(180deg) translateZ(400px); }
+.carousel img:nth-child(5) { transform: rotateY(240deg) translateZ(400px); }
+.carousel img:nth-child(6) { transform: rotateY(300deg) translateZ(400px); }
+
+@keyframes spin {
+    from { transform: rotateY(0deg); }
+    to   { transform: rotateY(360deg); }
+}
